@@ -1,0 +1,49 @@
+@REM .display{
+@REM     margin: 10px;
+@REM     width: 175px;
+@REM     font-size: 25 px;
+
+@REM }
+/* display box */
+.display {
+  width: 100%;
+  height: 60px;
+  margin-bottom: 15px;
+  padding: 10px;
+  font-size: 22px;
+  text-align: right;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+
+  /* dark calculator look */
+  background: #111;
+  color: #00ffcc;
+
+  /* 3D inset effect */
+  box-shadow: inset 4px 4px 8px #000,
+              inset -4px -4px 8px #222;
+
+  /* smooth animation */
+  transition: all 0.3s ease;
+
+  /* glow animation */
+  animation: glow 2s infinite alternate;
+}
+
+/* focus effect */
+.display:focus {
+  box-shadow: inset 4px 4px 10px #000,
+              inset -4px -4px 10px #333,
+              0 0 10px #00ffcc;
+}
+
+/* glow animation */
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px #00ffcc;
+  }
+  to {
+    box-shadow: 0 0 15px #00ffcc;
+  }
+}

@@ -1,0 +1,35 @@
+@REM .button{
+@REM     width: 45px;
+@REM     height: 45px;
+@REM     margin: 3 px;
+@REM }
+@REM .button.container{
+@REM     display: flex;
+@REM     justify-content: center;
+@REM     flex-wrap: wrap;
+@REM }
+.buttoncontiner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.button {
+  height: 60px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  background: #333;
+
+  transition: 0.2s;
+}
+
+.button:hover {
+  transform: scale(1.05);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
