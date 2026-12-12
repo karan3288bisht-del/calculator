@@ -10,7 +10,7 @@ const { default: mongoose } = require("mongoose");
 const cookieParser = require("cookie-parser");
 const session = require("express-session");
 const dns = require("dns");
-const multer=require("multer")
+const multer = require("multer");
 const Mongostore = require("connect-mongodb-session")(session);
 const DB_PATH = process.env.MONGO_URI;
 dns.setServers(["8.8.8.8"]);
@@ -19,41 +19,47 @@ const app = express();
 
 app.set("view engine", "ejs");
 app.set("views", path.join(rootdir, "frontend", "views"));
-const randomString=(length)=>{
-  const characters = 'abcdefghijklmnopqrstuvwxyz';
-  let result = '';
-for(let i = 0; i < length; i++) {
-  result +=characters.charAt(Math.floor(Math.random() * characters.length));
-}  
-return result;
-}
-const storage=multer.diskStorage({
-  destination:(req,file,cb)=>{
-    cb(null,"uploads/")
-  },
-  filename:(req,file,cb)=>{
-    cb(null,randomString(10)+"-"+file.originalname)
+const randomString = (length) => {
+  const characters = "abcdefghijklmnopqrstuvwxyz";
+  let result = "";
+  for (let i = 0; i < length; i++) {
+    result += characters.charAt(Math.floor(Math.random() * characters.length));
   }
-
-})
-const fileFilter=(req,file,cb)=>{
-  if(file.mimetype==="image/png" || file.mimetype==="image/jpg" || file.mimetype==="image/jpeg"){
-    cb(null,true)
-  }else{
-    cb(null,false)
-  }}
-const multerOtion={
-storage:storage,
-fileFilter:fileFilter,
-}
-
+  return result;
+};
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "uploads/");
+  },
+  filename: (req, file, cb) => {
+    cb(null, randomString(10) + "-" + file.originalname);
+  },
+});
+const fileFilter = (req, file, cb) => {
+  if (
+    file.mimetype === "image/png" ||
+    file.mimetype === "image/jpg" ||
+    file.mimetype === "image/jpeg"
+  ) {
+    cb(null, true);
+  } else {
+    cb(null, false);
+  }
+};
+const multerOtion = {
+  storage: storage,
+  fileFilter: fileFilter,
+};
 
 app.use(express.static(path.join(rootdir, "frontend")));
 
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(multer(multerOtion).single("photo"));
-app.use("/uploads", express.static(path.join(rootdir, "uploads")))
-app.use('/host-home-list/uploads', express.static(path.join(rootdir, "uploads")))
+app.use("/uploads", express.static(path.join(rootdir, "uploads")));
+app.use(
+  "/host-home-list/uploads",
+  express.static(path.join(rootdir, "uploads")),
+);
 const store = new Mongostore({
   uri: DB_PATH,
   databaseName: "airbnb",
@@ -87,10 +93,16 @@ app.use(hostRouter);
 app.use(storerouter);
 
 app.use((req, res, next) => {
-  res.status(404).render("store/404", { pagetitle: "404", isLoggedIn: req.isLoggedIn, user: req.user });
+  res
+    .status(404)
+    .render("store/404", {
+      pagetitle: "404",
+      isLoggedIn: req.isLoggedIn,
+      user: req.user,
+    });
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 mongoose
   .connect(DB_PATH)
